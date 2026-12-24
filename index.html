@@ -1216,7 +1216,7 @@ document.addEventListener('click',async e=>{
 @keyframes statLow{from{transform:scale(1);opacity:.55}to{transform:scale(1.18);opacity:1}}
 .stat.bump{animation:statBump .45s ease}
 @keyframes statBump{40%{transform:scale(1.12)}}
-#stWater{cursor:pointer}
+#stWater{cursor:default}
 @media(max-width:560px){.stat .track{width:46px;height:12px}.stat svg{width:26px;height:26px}.stat{gap:5px;padding:2px 2px}#statBar{gap:5px;padding:8px 10px;max-width:96vw}}
 </style>
 <div id="statBar" role="group" aria-label="狀態">
@@ -1249,8 +1249,6 @@ document.addEventListener('click',async e=>{
  }
  // 玩玩具完成先扣體力同水份（由玩具邏輯呼叫）
  window.__hamStats={getEnergy:()=>energy,setEnergy:v=>{energy=clamp(v);save();render()},useToy(){energy=clamp(energy-6);water=clamp(water-4);save();render()}};
- // 撳水滴俾水飲
- $('stWater').addEventListener('click',()=>{const b=$('addWaterBtn');if(b)b.click()});
  setInterval(()=>{water=clamp(water-(window.__hamSpeed||1));energy=clamp(energy+0.3*(window.__hamSpeed||1));save();render()},20000); // 每分鐘：口渴少少、休息回少少體力
  window.__hamWater={get:()=>water,add:v=>{water=clamp(water+v);save();render()}};setInterval(render,400);render();save();
 })();
