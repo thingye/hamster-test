@@ -2060,4 +2060,43 @@ body:not(.snack-open) #huntBtn{display:none!important;visibility:hidden}
 (function(){var seen={};document.querySelectorAll('[id]').forEach(function(el){
   if(seen[el.id])el.remove();else seen[el.id]=1;});})();
 </script>
-<div id="credit" style="position:fixed;left:10px;bottom:max(8px,env(safe-area-inset-bottom));z-index:9998;font-size:11px;letter-spacing:.06em;color:rgba(90,60,20,.55);pointer-events:none;user-select:none">© 2026 THINGYE</div></body></html>
+<div id="credit" style="position:fixed;left:10px;bottom:max(8px,env(safe-area-inset-bottom));z-index:9998;font-size:11px;letter-spacing:.06em;color:rgba(90,60,20,.55);pointer-events:none;user-select:none">© 2026 THINGYE</div><style>/* 省電：移除毛玻璃模糊，減少 GPU 負擔 */#statBar,#snackBar,#lofiToggle{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}</style>
+<script>
+(function(){
+ // ===== 省電模式 =====
+ // 有互動時全速 60fps；15 秒冇互動降至 30fps；倉鼠瞓覺／攤平／匿埋時降至 20fps。
+ // 遊戲模擬本身用固定步長累積，降幀只減少繪圖，行為同速度不變。
+ var nativeRAF=window.requestAnimationFrame.bind(window);
+ var nativeCancel=window.cancelAnimationFrame.bind(window);
+ var queue=new Map(),nextId=1,lastInteract=Date.now(),scheduled=false,lastDeliver=0;
+ function bump(){lastInteract=Date.now()}
+ ['pointerdown','pointermove','touchstart','keydown','wheel'].forEach(function(ev){
+   document.addEventListener(ev,bump,{passive:true,capture:true});
+ });
+ function interval(){
+   if(Date.now()-lastInteract<15000)return 0;
+   var H=window.__ham;
+   if(H&&H.pet&&(H.pet.insideHouse||H.pet.state==='sleep'||H.pet.state==='pancake'||H.pet.state==='hide'))return 50;
+   return 33;
+ }
+ function pump(ts){
+   scheduled=false;
+   if(!queue.size)return;
+   var wait=interval();
+   if(wait&&ts-lastDeliver<wait){scheduled=true;nativeRAF(pump);return}
+   lastDeliver=ts;
+   var cbs=Array.from(queue.values());queue.clear();
+   cbs.forEach(function(cb){cb(ts)});
+   if(queue.size&&!scheduled){scheduled=true;nativeRAF(pump)}
+ }
+ window.requestAnimationFrame=function(cb){
+   var id=nextId++;queue.set(id,cb);
+   if(!scheduled){scheduled=true;nativeRAF(pump)}
+   return id;
+ };
+ window.cancelAnimationFrame=function(id){
+   if(!queue.delete(id))nativeCancel(id);
+ };
+})();
+</script>
+</body></html>
