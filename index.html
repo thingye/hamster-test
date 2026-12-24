@@ -1223,7 +1223,7 @@ document.addEventListener('click',async e=>{
  <div class="stat low" id="stLove" title="親密度・陌生" aria-label="親密度"><svg viewBox="0 0 24 24"><path fill="#b8a89a" d="M12 21s-7.5-4.9-10-9.3C.4 8.6 2.3 5 5.7 5c2 0 3.4 1.1 4.3 2.4h4C15 6.1 16.4 5 18.3 5c3.4 0 5.3 3.6 3.7 6.7C19.5 16.1 12 21 12 21z" transform="scale(.92) translate(1,0)"></path></svg><div class="track"><div class="fill" style="width: 0%; background: linear-gradient(90deg, rgb(216, 203, 189), rgb(184, 168, 154));"></div></div></div>
  <div class="stat" id="stEnergy" title="體力" aria-label="體力"><svg viewBox="0 0 24 24"><path fill="#ffb703" stroke="#e07b00" stroke-width="1.2" d="M13 2 4.5 13.5H11L9.5 22 19 10h-6.5L13 2z"></path></svg><div class="track"><div class="fill" style="width: 85%;"></div></div></div>
  <div class="stat" id="stFull" title="飽肚度" aria-label="飽肚度"><svg viewBox="0 0 24 24"><defs><linearGradient id="seedG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6b4a2f"></stop><stop offset=".55" stop-color="#3e2a1c"></stop><stop offset="1" stop-color="#241610"></stop></linearGradient><clipPath id="seedC"><path d="M12 1.8c2.6 3.4 6.2 7.6 6.2 12a6.2 6.2 0 1 1-12.4 0c0-4.4 3.6-8.6 6.2-12z"></path></clipPath></defs><g transform="rotate(18 12 12)"><path d="M12 1.8c2.6 3.4 6.2 7.6 6.2 12a6.2 6.2 0 1 1-12.4 0c0-4.4 3.6-8.6 6.2-12z" fill="url(#seedG)" stroke="#1d110a" stroke-width="1"></path><g clip-path="url(#seedC)" fill="none" stroke="#e8dcc3" stroke-width="1.5" stroke-linecap="round" opacity=".9"><path d="M12 3.5c.8 4.5.8 11 0 16.5"></path><path d="M8.6 6.5c-.7 4.5-.5 9.5.8 13.5"></path><path d="M15.4 6.5c.7 4.5.5 9.5-.8 13.5"></path></g><ellipse cx="9" cy="10" rx="1.4" ry="3" fill="#fff" opacity=".28" transform="rotate(-14 9 10)"></ellipse></g></svg><div class="track"><div class="fill" style="width: 60%;"></div></div></div>
- <button class="stat" id="stWater" title="水份（撳一下俾水飲）" aria-label="水份，撳一下俾水飲"><svg viewBox="0 0 24 24"><path fill="#38b6e3" stroke="#0096c7" stroke-width="1.1" d="M12 2.7s6.5 7 6.5 11.3a6.5 6.5 0 1 1-13 0C5.5 9.7 12 2.7 12 2.7z"></path><ellipse cx="9.4" cy="14.5" rx="1.6" ry="2.4" fill="#caf0f8" transform="rotate(-18 9.4 14.5)"></ellipse></svg><div class="track"><div class="fill" style="width: 80%;"></div></div></button>
+ <button class="stat" id="stWater" title="水份（撳一下俾水飲）" aria-label="水份"><svg viewBox="0 0 24 24"><path fill="#38b6e3" stroke="#0096c7" stroke-width="1.1" d="M12 2.7s6.5 7 6.5 11.3a6.5 6.5 0 1 1-13 0C5.5 9.7 12 2.7 12 2.7z"></path><ellipse cx="9.4" cy="14.5" rx="1.6" ry="2.4" fill="#caf0f8" transform="rotate(-18 9.4 14.5)"></ellipse></svg><div class="track"><div class="fill" style="width: 80%;"></div></div></button>
 </div>
 <script>
 (function(){
@@ -1728,11 +1728,6 @@ div:has(>button[title="白天"]){display:none!important}
 </script>
 
 <style>
-#huntBtn{position:static;flex:none;width:44px;height:44px;border-radius:50%;border:2px solid #e8cf9f;background:rgba(255,247,230,.97);box-shadow:0 8px 22px rgba(90,60,20,.3);font-size:25px;cursor:pointer;display:grid;place-items:center;padding:0}
-body:not(.snack-open) #huntBtn{display:none!important;visibility:hidden}
-#huntBtn.armed{background:#ffe3a3;border-color:#ffb703;animation:huntPulse 1s ease-in-out infinite}
-#huntBtn.hunting{background:#3b2f2f}
-@keyframes huntPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.12)}}
 .itemBtn.huntPick{outline:3px dashed #ffb703;outline-offset:2px}
 .huntMound{position:fixed;z-index:9990;transform:translate(-50%,-62%);pointer-events:none}
 .huntMound img{display:block;width:100%;height:auto;transform:rotate(-14deg);filter:drop-shadow(0 4px 4px rgba(90,60,20,.4))}
@@ -2053,11 +2048,7 @@ body:not(.snack-open) #huntBtn{display:none!important;visibility:hidden}
  },true);
 })();
 </script>
-<script>
-// 同一個 id 只保留第一個（有綁功能嗰個），其餘重複嘅移除，唔好遮住真掣。
-(function(){var seen={};document.querySelectorAll('[id]').forEach(function(el){
-  if(seen[el.id])el.remove();else seen[el.id]=1;});})();
-</script>
+
 <div id="credit" style="position:fixed;left:10px;bottom:max(8px,env(safe-area-inset-bottom));z-index:9998;font-size:11px;letter-spacing:.06em;color:rgba(90,60,20,.55);pointer-events:none;user-select:none">© 2026 THINGYE</div><style>/* 省電：移除毛玻璃模糊，減少 GPU 負擔 */#statBar,#snackBar,#lofiToggle{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}</style>
 <script>
 (function(){
@@ -2112,6 +2103,70 @@ body:not(.snack-open) #huntBtn{display:none!important;visibility:hidden}
      if(hint)hint.classList.remove('show');
    },0);
  },true);
+})();
+</script>
+
+<style>
+body.pad-item-mode .pet-pad{background:#ffd98f!important;border-color:#e07b39!important;box-shadow:inset 0 2px 10px rgba(122,84,40,.18),0 0 0 3px rgba(246,184,78,.45)!important}
+</style>
+<script>
+(function(){
+ // ===== Pad 拎零食／玩具：拎住同放手都同手指拖完全一樣 =====
+ // 將 pad 位置換算成缸入面座標，扮成手指喺嗰件零食／玩具上面拖，
+ // 全部餵返入原本拖拽流程，包括放手嗰下：
+ // 零食近嘴放手=餵食一啖啖咬、遠離放手=跌落墊料搵食；
+ // 玩具未認到放手=原地猶豫先認、認到先放手=快啲行去玩。
+ var activeId=null,btn=null;
+ function sel(){return document.querySelector('.itemBtn.sel')}
+ function canvas(){return [...document.querySelectorAll('canvas')].sort(function(a,b){return b.width*b.height-a.width*a.height})[0]}
+ function pad(){return document.querySelector('.pet-pad')}
+ function mapPos(e){
+   var p=pad(),c=canvas();if(!p||!c)return null;
+   var pr=p.getBoundingClientRect(),cr=c.getBoundingClientRect();
+   var fx=Math.max(0,Math.min(1,(e.clientX-pr.left)/pr.width));
+   var fy=Math.max(0,Math.min(1,(e.clientY-pr.top)/pr.height));
+   return {x:cr.left+fx*cr.width, y:cr.top+fy*cr.height};
+ }
+ function fake(type,pos,id){
+   btn.dispatchEvent(new PointerEvent(type,{bubbles:true,cancelable:true,pointerId:id,pointerType:'touch',isPrimary:true,clientX:pos.x,clientY:pos.y,buttons:(type==='pointerup'||type==='pointercancel')?0:1}));
+ }
+ var lastLabel='';
+ setInterval(function(){
+   var b=sel(),p=pad();if(!p)return;
+   document.body.classList.toggle('pad-item-mode',!!b);
+   var span=p.querySelector('span');if(!span)return;
+   var label=b?('🎮 撳住 pad 拖，拎住'+b.dataset.n+'　·　放手放低'):'🖐 喺度慢慢拖，撫摸佢';
+   if(label!==lastLabel){lastLabel=label;span.textContent=label}
+ },200);
+ document.addEventListener('click',function(e){
+   if(!e.target.closest||!e.target.closest('.itemBtn'))return;
+   setTimeout(function(){var b=sel(),h=document.getElementById('feedHint');
+     if(b&&h){h.textContent='再撳住下面個 pad 拖，同手指拎住'+b.dataset.n+'一樣，放手都一樣';h.classList.add('show')}},0);
+ },true);
+ window.addEventListener('pointerdown',function(e){
+   var b=sel();if(!b||!e.target.closest||!e.target.closest('.pet-pad'))return;
+   if(!e.isTrusted)return;
+   e.preventDefault();e.stopPropagation();
+   var pos=mapPos(e);if(!pos)return;
+   btn=b;activeId=e.pointerId;
+   fake('pointerdown',{x:pos.x-20,y:pos.y},activeId);
+   fake('pointermove',pos,activeId);
+ },true);
+ window.addEventListener('pointermove',function(e){
+   if(activeId===null||e.pointerId!==activeId||!e.isTrusted)return;
+   e.preventDefault();e.stopPropagation();
+   var pos=mapPos(e);if(pos)fake('pointermove',pos,activeId);
+ },true);
+ function finish(e){
+   if(activeId===null||e.pointerId!==activeId||!e.isTrusted)return;
+   e.preventDefault();e.stopPropagation();
+   var pos=mapPos(e),id=activeId;activeId=null;
+   // 放手：唔自己處理，直接扮手指喺缸入面嗰個位放手，行原本放手流程
+   if(pos)fake(e.type==='pointercancel'?'pointercancel':'pointerup',pos,id);
+   btn=null;
+ }
+ window.addEventListener('pointerup',finish,true);
+ window.addEventListener('pointercancel',finish,true);
 })();
 </script>
 </body></html>
