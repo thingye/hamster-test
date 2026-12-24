@@ -2246,4 +2246,17 @@ body.pad-item-mode .pet-pad{background:#ffd98f!important;border-color:#e07b39!im
  });
 })();
 </script>
-<style>/* 提示唔好俾數值 bar 遮住：移落 bar 下面 */#feedHint{top:calc(env(safe-area-inset-top,0px) + 66px)}</style></body></html>
+<style>/* 提示放喺原本「篤一下係敲玻璃」嗰個位，嗰句字唔要 */
+.knock-hint{display:none!important}
+#feedHint{position:static!important;transform:none!important;opacity:0;transition:opacity .3s;display:block;width:fit-content;max-width:94vw;margin:2px auto 0;padding:6px 14px;font-size:13px;white-space:normal;text-align:center}
+#feedHint.show{opacity:1;transform:none!important}</style>
+<script>(function(){
+ // 將提示搬去「篤一下係敲玻璃」嗰個位（cage-status 入面）
+ var t=setInterval(function(){
+   var hint=document.getElementById('feedHint'),k=document.querySelector('.knock-hint');
+   if(!hint||!k)return;
+   k.parentNode.insertBefore(hint,k);
+   clearInterval(t);
+ },200);
+ setTimeout(function(){clearInterval(t)},15000);
+})();</script></body></html>
