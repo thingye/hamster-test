@@ -2099,4 +2099,21 @@ body:not(.snack-open) #huntBtn{display:none!important;visibility:hidden}
  };
 })();
 </script>
+<script>
+(function(){
+ // 收埋零食／玩具欄（撳 ✕）時取消已揀嘅項目，唔好再保持選擇狀態
+ document.addEventListener('click',function(e){
+   var t=e.target.closest&&e.target.closest('#snackToggle');
+   if(!t)return;
+   setTimeout(function(){
+     if(document.body.classList.contains('snack-open'))return;
+     var sel=document.querySelector('.itemBtn.sel');
+     if(sel&&sel.onclick)sel.onclick({stopPropagation:function(){}}); // 直接取消選擇，唔觸發其他 click 音效
+     document.querySelectorAll('.itemBtn.huntPick').forEach(function(x){x.classList.remove('huntPick')});
+     var hint=document.getElementById('feedHint');
+     if(hint)hint.classList.remove('show');
+   },0);
+ },true);
+})();
+</script>
 </body></html>
