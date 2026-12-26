@@ -2415,9 +2415,21 @@ body.pad-item-mode .pet-pad{background:#ffd98f!important;border-color:#e07b39!im
    var max=(MAXV[pet.state]!=null?MAXV[pet.state]:300)*sp*dt+2;
    if(dist>max&&dist>0){pet.x=prev.x+dx/dist*max; pet.y=prev.y+dy/dist*max;}
   }
+  // 尋食：記住跌落墊料嘅位，搵到之後原地食，唔俾任何系統拉走
+  var hm=document.querySelector('.huntMound');
+  if(hm&&!hm.classList.contains('held')){
+    var hc=document.querySelector('canvas');
+    if(hc){var hr=hc.getBoundingClientRect(),mr=hm.getBoundingClientRect();
+      window.__huntSpot={x:(mr.left+mr.width/2-hr.left)/hr.width*1000,y:(mr.top+mr.height/2-hr.top)/hr.height*562};}
+  }
+  if(hm&&window.__huntSpot&&(pet.state==='dig'||pet.state==='eat')){
+    pet.x+=(window.__huntSpot.x-pet.x)*Math.min(1,8*dt);
+    pet.y+=(window.__huntSpot.y-pet.y)*Math.min(1,8*dt);
+    prev={x:pet.x,y:pet.y};
+  }
   // 互動貼位：飲水/食嘢/跑輪慢慢移去啱位，唔跳
   var nd=ANCHOR[pet.state], nodes=window.__hamNodes;
-  if(nd&&nodes&&nodes[nd]&&!pet.insideHouse&&!document.querySelector('.huntMound.held')){ // 尋食搵到嘢食嗰陣原地食，唔好拉去食物兜
+  if(nd&&nodes&&nodes[nd]&&!pet.insideHouse&&!document.querySelector('.huntMound')){ // 尋食搵到嘢食嗰陣原地食，唔好拉去食物兜
    var k=1-Math.exp(-6*dt*sp);
    pet.x+=(nodes[nd].x-pet.x)*k; pet.y+=(nodes[nd].y-pet.y)*k;
   }
