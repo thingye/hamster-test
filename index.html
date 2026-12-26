@@ -1860,7 +1860,7 @@ div:has(>button[title="白天"]){display:none!important}
      const y=Math.max(405,Math.min(488,spot.y+(Math.random()*2-1)*spread*.18));
      if(!await goSniff(H,x,y,lines[Math.min(i,2)][Math.floor(Math.random()*2)]))return}
    if(!await goSniff(H,spot.x,spot.y,'搵到啦！！'))return;
-   pet.plan=[H.act('dig',1.2),H.act('eat',3.2)];H.next();await wait(1100);
+   pet.plan=[H.act('dig',1.2),H.act('eat',5.2)] // 食耐啲，咬完先行開;H.next();await wait(1100);
    held=true;mound.classList.add('held');
    let biteScale=1;const t0=performance.now();
    (function follow(){if(!held||!mound)return;const c=canvas(),r=c.getBoundingClientRect(),sc=r.width/1000;
@@ -2417,7 +2417,7 @@ body.pad-item-mode .pet-pad{background:#ffd98f!important;border-color:#e07b39!im
   }
   // 互動貼位：飲水/食嘢/跑輪慢慢移去啱位，唔跳
   var nd=ANCHOR[pet.state], nodes=window.__hamNodes;
-  if(nd&&nodes&&nodes[nd]&&!pet.insideHouse){
+  if(nd&&nodes&&nodes[nd]&&!pet.insideHouse&&!document.querySelector('.huntMound.held')){ // 尋食搵到嘢食嗰陣原地食，唔好拉去食物兜
    var k=1-Math.exp(-6*dt*sp);
    pet.x+=(nodes[nd].x-pet.x)*k; pet.y+=(nodes[nd].y-pet.y)*k;
   }
